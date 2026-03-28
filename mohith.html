@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hospital Management System</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar">
+    <h2>HMS</h2>
+    <ul>
+        <li onclick="showSection('dashboard')">Dashboard</li>
+        <li onclick="showSection('patients')">Patients</li>
+        <li onclick="showSection('appointments')">Appointments</li>
+        <li onclick="showSection('doctors')">Doctors</li>
+    </ul>
+</div>
+
+<!-- Main Content -->
+<div class="main">
+
+    <!-- Dashboard -->
+    <div id="dashboard" class="section">
+        <h1>Dashboard</h1>
+        <div class="cards">
+            <div class="card">Total Patients: <span id="totalPatients">0</span></div>
+            <div class="card">Appointments: <span id="totalAppointments">0</span></div>
+            <div class="card">Doctors: <span id="totalDoctors">3</span></div>
+        </div>
+    </div>
+
+    <!-- Patients -->
+    <div id="patients" class="section hidden">
+        <h1>Patients</h1>
+
+        <input type="text" id="searchPatient" placeholder="Search Patient..." onkeyup="searchPatient()">
+
+        <div class="form">
+            <input type="text" id="pname" placeholder="Name">
+            <input type="number" id="page" placeholder="Age">
+            <input type="text" id="pdisease" placeholder="Disease">
+            <button onclick="addPatient()">Add</button>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th><th>Age</th><th>Disease</th><th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="patientTable"></tbody>
+        </table>
+    </div>
+
+    <!-- Appointments -->
+    <div id="appointments" class="section hidden">
+        <h1>Appointments</h1>
+
+        <div class="form">
+            <input type="text" id="aname" placeholder="Patient Name">
+            <input type="date" id="adate">
+            <input type="text" id="adoctor" placeholder="Doctor">
+            <button onclick="addAppointment()">Book</button>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Patient</th><th>Date</th><th>Doctor</th><th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="appointmentTable"></tbody>
+        </table>
+    </div>
+
+    <!-- Doctors -->
+    <div id="doctors" class="section hidden">
+        <h1>Doctors</h1>
+        <ul id="doctorList">
+            <li>Dr. John - Cardiologist</li>
+            <li>Dr. Smith - Neurologist</li>
+            <li>Dr. Priya - General Physician</li>
+        </ul>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
